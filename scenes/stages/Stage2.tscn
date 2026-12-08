@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://bstage0000002"]
+
+[ext_resource type="Script" uid="uid://cydojdjht8g7d" path="res://scripts/stages/Stage2.gd" id="1_stage"]
+[ext_resource type="Texture2D" uid="uid://dvua4pd0gfwav" path="res://assets/maps/user_map_stage2.png" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://c7ejb3yy8liwu" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://dmxv08edw7u13" path="res://scripts/objects/InteractiveArea.gd" id="4_interact"]
+[ext_resource type="Texture2D" uid="uid://y18kcttrm7k5" path="res://assets/characters/npc_komandan_damkar.png" id="5_npc"]
+[ext_resource type="Texture2D" uid="uid://rps33nmdsm8q" path="res://assets/props/stage2/s2_terminal_drone.png" id="6_prop1"]
+[ext_resource type="Texture2D" uid="uid://pj7kvvfkgc2m" path="res://assets/props/stage2/s2_lab_spektrometer.png" id="7_prop2"]
+[ext_resource type="Texture2D" uid="uid://cgv5augdg3hc1" path="res://assets/props/stage2/s2_piezometer_gambut.png" id="8_prop3"]
+[ext_resource type="Script" uid="uid://ceu0y6644xm20" path="res://scripts/objects/StageExit.gd" id="9_exit"]
+[ext_resource type="PackedScene" uid="uid://dnvogrvpu7kfw" path="res://scenes/ui/HUD.tscn" id="10_hud"]
+[ext_resource type="Texture2D" uid="uid://bebyv3c533if" path="res://assets/props/common/stage_exit_signpost.png" id="11_signpost"]
+[ext_resource type="Texture2D" uid="uid://bpjaw6matabdx" path="res://assets/vfx/smoke_puff.png" id="12_smoke"]
+[ext_resource type="Texture2D" uid="uid://dvbhncwfbbtqt" path="res://assets/vfx/ember_glow.png" id="13_ember"]
+
+[sub_resource type="RectangleShape2D" id="shape_border_h"]
+size = Vector2(2048, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_border_v"]
+size = Vector2(40, 2048)
+
+[sub_resource type="CircleShape2D" id="shape_clue"]
+radius = 44.0
+
+[sub_resource type="RectangleShape2D" id="shape_gate"]
+size = Vector2(72, 116)
+
+[sub_resource type="CircleShape2D" id="shape_exit"]
+radius = 46.0
+
+[sub_resource type="Gradient" id="Gradient_smoke_s2"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0.35, 0.32, 0.3, 0, 0.35, 0.32, 0.3, 0.22, 0.3, 0.28, 0.26, 0.18, 0.25, 0.22, 0.2, 0)
+
+[sub_resource type="Gradient" id="Gradient_ember_s2"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.85, 0.3, 0, 1, 0.6, 0.15, 0.85, 0.8, 0.2, 0.05, 0)
+
+[node name="Stage2" type="Node2D" unique_id=2072039656]
+script = ExtResource("1_stage")
+next_scene_path = "res://scenes/stages/Stage3.tscn"
+
+[node name="MapBackground" type="Sprite2D" parent="." unique_id=583130947]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="WorldCollision" type="StaticBody2D" parent="." unique_id=1014026083]
+
+[node name="OuterBorder_Top" type="CollisionShape2D" parent="WorldCollision" unique_id=1280911479]
+position = Vector2(1024, -20)
+shape = SubResource("shape_border_h")
+
+[node name="OuterBorder_Bottom" type="CollisionShape2D" parent="WorldCollision" unique_id=739336471]
+position = Vector2(1024, 2068)
+shape = SubResource("shape_border_h")
+
+[node name="OuterBorder_Left" type="CollisionShape2D" parent="WorldCollision" unique_id=1943786007]
+position = Vector2(-20, 1024)
+shape = SubResource("shape_border_v")
+
+[node name="OuterBorder_Right" type="CollisionShape2D" parent="WorldCollision" unique_id=1836799593]
+position = Vector2(2068, 1024)
+shape = SubResource("shape_border_v")
+
+[node name="CustomBarrierPolygon" type="CollisionPolygon2D" parent="WorldCollision" unique_id=444756653]
+polygon = PackedVector2Array(0, 1365, 24, 1367, 34, 1403, 83, 1399, 108, 1451, 167, 1451, 233, 1458, 311, 1422, 366, 1392, 423, 1392, 485, 1442, 542, 1517, 613, 1446, 635, 1355, 708, 1394, 699, 1469, 708, 1533, 752, 1563, 763, 1606, 832, 1551, 836, 1512, 918, 1592, 900, 1652, 857, 1674, 802, 1668, 772, 1727, 829, 1768, 921, 1779, 980, 1779, 1039, 1811, 1094, 1868, 1147, 1905, 1190, 1889, 1233, 1875, 1213, 1784, 1188, 1709, 1213, 1665, 1281, 1702, 1336, 1757, 1377, 1731, 1350, 1825, 1348, 1889, 1327, 2074, 1409, 2060, 1402, 1937, 1416, 1889, 1462, 1887, 1505, 1905, 1562, 1852, 1585, 1818, 1564, 1729, 1542, 1647, 1539, 1594, 1558, 1508, 1606, 1453, 1610, 1494, 1580, 1551, 1576, 1624, 1583, 1681, 1619, 1820, 1669, 1816, 1729, 1811, 1765, 1788, 1804, 1820, 1850, 1779, 1895, 1752, 1936, 1761, 1964, 1761, 1996, 1715, 2023, 1720, 2076, 1654, 2059, 1439, 2004, 1417, 1962, 1405, 1943, 1419, 1927, 1425, 1911, 1428, 1875, 1447, 1858, 1437, 1818, 1402, 1878, 1337, 1938, 1306, 2062, 1303, 2061, 1242, 2069, 1149, 2002, 1186, 1958, 1189, 1943, 1172, 1948, 1117, 1923, 1079, 1932, 967, 1962, 869, 2005, 846, 2053, 812, 2071, 713, 1978, 647, 1900, 556, 1886, 460, 1866, 362, 1800, 271, 1731, 225, 1909, 268, 1934, 223, 1932, 141, 1905, 120, 1866, 175, 1768, 177, 1720, 125, 1617, 172, 1494, 166, 1332, 179, 1236, 230, 1147, 277, 994, 312, 850, 316, 756, 246, 738, 172, 727, 93, 708, 67, 626, 86, 551, 122, 455, 106, 423, 67, 352, 22, 266, 13, 15, -22, -1, 83, 142, 79, 206, 106, 252, 193, 273, 255, 304, 232, 327, 172, 384, 172, 416, 271, 396, 323, 464, 337, 503, 273, 535, 232, 558, 307, 549, 369, 588, 309, 597, 490, 572, 549, 503, 540, 425, 481, 462, 430, 389, 398, 298, 419, 229, 444, 142, 449, 129, 387, 63, 403, -24, 412, -15, 618, 51, 558, 104, 526, 188, 535, 284, 531, 350, 542, 387, 643, 366, 677, 407, 761, 421, 805, 398, 860, 327, 878, 266, 901, 291, 1024, 298, 1147, 291, 1197, 215, 1202, 218, 1289, 133, 1291, 49, 1275, -11, 1250, -345, 1186, -367, -24, -158, -335, 1274, -398, 2657, -33, 2849, 2461, -277, 2271, -259, 1442, -84, 1336)
+
+[node name="CustomBarrierPolygon2" type="CollisionPolygon2D" parent="WorldCollision" unique_id=1512622257]
+polygon = PackedVector2Array(748, 1322, 785, 1237, 811, 1204, 794, 1145, 805, 1078, 899, 1029, 1016, 983, 1041, 945, 1076, 939, 1105, 953, 1154, 925, 1289, 891, 1292, 1071, 1324, 1215, 1351, 1272, 1318, 1308, 1223, 1330, 1159, 1364, 1059, 1378, 1002, 1371, 936, 1382, 925, 1396, 855, 1386, 840, 1347, 783, 1315)
+
+[node name="CustomBarrierPolygon3" type="CollisionPolygon2D" parent="WorldCollision" unique_id=171236739]
+polygon = PackedVector2Array(1374, 897, 1407, 866, 1483, 838, 1580, 823, 1692, 814, 1821, 815, 1878, 816, 1882, 892, 1859, 916, 1366, 917)
+
+[node name="CustomBarrierPolygon6" type="CollisionPolygon2D" parent="WorldCollision" unique_id=171236740]
+polygon = PackedVector2Array(1458, 1268, 1402, 1166, 1374, 1076, 1366, 1020, 1858, 1020, 1858, 1029, 1861, 1103, 1882, 1156, 1870, 1226, 1858, 1287, 1797, 1327, 1713, 1332, 1628, 1311, 1546, 1293, 1515, 1280, 1474, 1268)
+
+[node name="CustomBarrierPolygon4" type="CollisionPolygon2D" parent="WorldCollision" unique_id=1760306252]
+polygon = PackedVector2Array(1228, 833, 1215, 792, 1239, 749, 1278, 736, 1312, 761, 1331, 791, 1337, 797, 1343, 780, 1327, 724, 1282, 660, 1192, 563, 1154, 527, 1087, 538, 1092, 498, 1136, 477, 1120, 413, 1076, 364, 944, 371, 794, 371, 776, 439, 783, 461, 827, 454, 857, 452, 888, 512, 864, 572, 797, 602, 705, 657, 651, 721, 609, 772, 640, 901, 682, 939, 746, 968, 841, 975, 897, 928, 956, 922, 963, 869, 1006, 883, 1045, 892, 1134, 872, 1195, 852)
+
+[node name="CustomBarrierPolygon5" type="CollisionPolygon2D" parent="WorldCollision" unique_id=682102267]
+polygon = PackedVector2Array(1533, 768, 1478, 713, 1422, 659, 1428, 743, 1402, 738, 1382, 659, 1404, 654, 1379, 595, 1343, 592, 1312, 598, 1291, 551, 1252, 511, 1207, 462, 1185, 409, 1176, 348, 1244, 353, 1277, 347, 1313, 297, 1360, 306, 1422, 300, 1491, 313, 1522, 300, 1589, 317, 1628, 341, 1651, 359, 1717, 400, 1751, 431, 1776, 465, 1804, 472, 1838, 564, 1824, 576, 1790, 606, 1784, 656, 1807, 687, 1845, 691, 1879, 680, 1888, 696, 1900, 724, 1882, 740, 1779, 737, 1681, 746, 1637, 743, 1653, 705, 1630, 710, 1603, 738, 1572, 721, 1538, 730, 1544, 762)
+
+[node name="YSortWorld" type="Node2D" parent="." unique_id=2028451772]
+y_sort_enabled = true
+
+[node name="Player" parent="YSortWorld" unique_id=1923402494 instance=ExtResource("3_player")]
+position = Vector2(24, 1329)
+
+[node name="Evidence" type="Node2D" parent="YSortWorld" unique_id=1844376127]
+
+[node name="EV1_s2_npc_damkar" type="Area2D" parent="YSortWorld/Evidence" unique_id=552274611]
+position = Vector2(669, 1126)
+script = ExtResource("4_interact")
+object_id = "s2_npc_damkar"
+display_name = "Pemadam Kebakaran"
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Evidence/EV1_s2_npc_damkar" unique_id=910704626]
+texture_filter = 1
+position = Vector2(-1, -20)
+texture = ExtResource("5_npc")
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Evidence/EV1_s2_npc_damkar" unique_id=1140456046]
+position = Vector2(-1, 0)
+shape = SubResource("shape_clue")
+
+[node name="EV2_s2_terminal_drone" type="Area2D" parent="YSortWorld/Evidence" unique_id=1243030107]
+position = Vector2(1542, 1407)
+script = ExtResource("4_interact")
+object_id = "s2_terminal_drone"
+display_name = "Terminal Citra Drone Termal"
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Evidence/EV2_s2_terminal_drone" unique_id=367725662]
+texture_filter = 1
+position = Vector2(-1, -1)
+texture = ExtResource("6_prop1")
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Evidence/EV2_s2_terminal_drone" unique_id=1055604160]
+position = Vector2(0, 1)
+shape = SubResource("shape_clue")
+
+[node name="EV3_s2_lab_spektrometer" type="Area2D" parent="YSortWorld/Evidence" unique_id=454374615]
+position = Vector2(1268, 798)
+script = ExtResource("4_interact")
+object_id = "s2_lab_spektrometer"
+display_name = "Spektrometer Lab Residu Abu"
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Evidence/EV3_s2_lab_spektrometer" unique_id=1175412597]
+texture_filter = 1
+position = Vector2(2, -4)
+texture = ExtResource("7_prop2")
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Evidence/EV3_s2_lab_spektrometer" unique_id=53832433]
+shape = SubResource("shape_clue")
+
+[node name="EV4_s2_piezometer_gambut" type="Area2D" parent="YSortWorld/Evidence" unique_id=1054430057]
+position = Vector2(1837, 642)
+script = ExtResource("4_interact")
+object_id = "s2_piezometer_gambut"
+display_name = "Piezometer Muka Air Gambut"
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Evidence/EV4_s2_piezometer_gambut" unique_id=936279461]
+texture_filter = 1
+position = Vector2(1, -19)
+texture = ExtResource("8_prop3")
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Evidence/EV4_s2_piezometer_gambut" unique_id=717239144]
+shape = SubResource("shape_clue")
+
+[node name="Gates" type="Node2D" parent="YSortWorld" unique_id=575643741]
+position = Vector2(54, -478)
+
+[node name="BridgeBarrier" type="StaticBody2D" parent="YSortWorld/Gates" unique_id=1224876077]
+position = Vector2(1850, 1200)
+
+[node name="BridgeGate" type="CollisionShape2D" parent="YSortWorld/Gates/BridgeBarrier" unique_id=1845732750]
+position = Vector2(114, 44)
+shape = SubResource("shape_gate")
+
+[node name="StageExit" type="Area2D" parent="YSortWorld/Gates" unique_id=1531966804]
+position = Vector2(1958, 1244)
+script = ExtResource("9_exit")
+next_scene_path = "res://scenes/stages/Stage3.tscn"
+stage_id = 2
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Gates/StageExit" unique_id=1372538008]
+shape = SubResource("shape_exit")
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Gates/StageExit" unique_id=953508214]
+texture_filter = 1
+position = Vector2(0, -20)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("11_signpost")
+
+[node name="AmbientOverlay" type="Node2D" parent="." unique_id=1047150183]
+z_index = 25
+
+[node name="SmokePuffs" type="CPUParticles2D" parent="AmbientOverlay" unique_id=504929911]
+position = Vector2(1024, 1024)
+amount = 45
+texture = ExtResource("12_smoke")
+lifetime = 6.0
+emission_shape = 3
+emission_rect_extents = Vector2(1050, 1050)
+direction = Vector2(-1, -0.2)
+spread = 25.0
+gravity = Vector2(-18, -8)
+initial_velocity_min = 25.0
+initial_velocity_max = 60.0
+angular_velocity_min = -12.0
+angular_velocity_max = 12.0
+scale_amount_min = 1.2
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_smoke_s2")
+
+[node name="DriftingEmbers" type="CPUParticles2D" parent="AmbientOverlay" unique_id=140014485]
+position = Vector2(1024, 1024)
+amount = 35
+texture = ExtResource("13_ember")
+lifetime = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(1050, 1050)
+direction = Vector2(-0.8, -0.5)
+spread = 40.0
+gravity = Vector2(-15, -20)
+initial_velocity_min = 30.0
+initial_velocity_max = 75.0
+scale_amount_min = 0.12
+scale_amount_max = 0.28
+color_ramp = SubResource("Gradient_ember_s2")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1663116714]
+
+[node name="HUD" parent="UILayer" unique_id=1645120965 instance=ExtResource("10_hud")]

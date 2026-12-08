@@ -1,0 +1,137 @@
+{
+  "s1_buku_cuaca": {
+    "speaker": "Catatan Lapangan",
+    "pages": [
+      "Bangunan pencatat cuaca itu roboh setengah. Kamu menyeka debu dari lemarinya dan menemukan sebuah buku catatan bergaris, halaman terakhirnya masih terbuka, tinta pudar oleh panas.",
+      "Di halaman itu, angka-angka tercatat rapi dalam tabel harian: suhu, kelembapan, arah dan kecepatan angin. Petugas terakhir tampaknya menulis sampai hari kebakaran besar terjadi.",
+      "Baris terakhirnya membuatmu berhenti napas: suhu udara 38°C, kelembapan relatif hanya 15%, dan kecepatan angin 25 km/jam. Gabungan ketiganya adalah kondisi ideal perambatan api di lahan gambut.",
+      "Angin kencang menguapkan air dari pori gambut sehingga permukaannya mudah menyala. Seluruh petunjuk berikutnya akan kau baca melalui kacamata data cuaca ini. Saatnya menentukan langkah analisis pertamamu."
+    ]
+  },
+  "s1_alat_ukur_suhu": {
+    "speaker": "Instrumen Medan",
+    "pages": [
+      "Di tengah hamparan gambut hitam, sebuah termokopel tertancap miring. Kabel pelindungnya sedikit meleleh, tetapi jarum penunjuknya masih bergerak pelan, seolah tanah ini belum berhenti bernapas.",
+      "Kamu membaca dua sensor sekaligus: satu menempel di permukaan, satu lagi tertanam 30 cm di dalam tanah. Nilainya nyaris tak percaya jika tidak kau lihat sendiri.",
+      "Permukaan tanah tercatat 72°C, sedangkan pada kedalaman 30 cm hanya 28°C. Gradien tajam seperti ini adalah tanda khas smouldering fire: api menggambur perlahan tanpa nyala api terbuka.",
+      "Api penggemburan semacam ini bisa bersembunyi berhari-hari bahkan berminggu-minggu di dalam gambut, siap menyala kapan saja. Pengukuran pun harus dilakukan bertahap. Tentukan cara menangkap api tersembunyi ini."
+    ]
+  },
+  "s1_pohon_kering": {
+    "speaker": "Detektif Hutan",
+    "pages": [
+      "Seekor bangau terbang menjauh saat kamu mendekati pohon tua itu. Batangnya separuh hangus, tetapi akar tunjangnya masih berdiri kokoh menggenggam tanah gambut yang basah.",
+      "Kamu menunduk memeriksa warna jelaga: ia menempel hanya di sisi barat daya batang, seperti tanda panas raksasa yang menunjuk arah datangnya bahaya.",
+      "Arah jelaga dan bekas bakar pada batang pohon menunjukkan api merambat dari barat daya menuju timur laut, persis searah tiupan angin 25 km/jam dari sudut barat daya.",
+      "Pohon kering setinggi ini juga berfungsi sebagai tangga bahan bakar menuju tajuk: begitu tersulut, crown fire menyebar dari puncak ke puncak. Pola perlu dibaca hati-hati. Bagaimana kamu akan merekam temuan ini?"
+    ]
+  },
+  "s1_jejak_abu": {
+    "speaker": "Detektif",
+    "pages": [
+      "Matahari sore jatuh miring di atas hamparan abu putih berbentuk persegi empat sempurna. Terlalu sempurna. Api liar tidak pernah bisa menggambar garis sehalus ini.",
+      "Kau berlutut, mengukur luasnya: kurang lebih 4 x 4 meter, dengan tepian rapi bagai lapangan futsal mini. Tak jauh darinya, seekor jerigen tergeletak dengan tutup terbuka lebar.",
+      "Kau mengangkat jerigen itu dan membauinya: masih ada aroma kuat bahan bakar minyak. Hamparan abu putih yang terlalu rapi plus jerigen berisi bensin adalah bukti klasik kebakaran akibat tangan manusia.",
+      "Temuan ini mengubah semangat investigasimu: kebakaran ini bisa jadi bukan musibah alami, melainkan ulah seseorang. Dokumentasikan koordinatnya. Langkah verifikasi apa yang akan kamu ambil?"
+    ]
+  },
+  "s2_lab_spektrometer": {
+    "speaker": "Tim Laboratorium",
+    "pages": [
+      "Laboratorium residu abu berbunyi desis mesin pendinginnya. Sampel tanah dan jerigen dari lapangan telah terisi dalam tabung-tabung steril, deret rapi di rak aluminium.",
+      "Asisten lab memasukkan sampel ke alat GC-MS spektrometer massal. Di layar, grafik loncong naik dan naik lagi ketika menyentuh rentang senyawa hidrokarbon rantai panas.",
+      "Hasilnya nyaris membuat asisten mundur selangkah: kadar hidrokarbon berasal dari fosil 840 ppm, jauh di atas normal lahan gambut. Angka ini hanya masuk akal jika ada pemercepat kebakaran dari bahan bakar fosil.",
+      "Senyawa pada jerigen dan tanah cocok sepola: jenis bensin yang sama. Kebakaran ini disengaja dan dilakukan di beberapa titik. Ibarat kartu truf, sekarang kamu pegang bukti kimianya. Tetapkan strategi pembuktianmu."
+    ]
+  },
+  "s2_pos_saksi": {
+    "speaker": "Saksi Kampung",
+    "pages": [
+      "Pos wawancara saksi dibangun sederhana: kursi plastik, termos teh manis, dan papan tulis kecil berisi kronologi waktu. Para penduduk kampung duduk bersihin satu sama lain.",
+      "Bu Hajjah bercerita dia sedang mencuci di sumur ketika langit serentak berubah warna. Pak Lonewo, juru pematok desa, menandai jam pada pergelangan tangannya saat mengingat kejadian itu.",
+      "Semua saksi sepakat: kepulan asap putih pertama terlihat pukul 14.15 WIB, di puncak kepanasan dan kekeringan hari itu. Pada jam itu, suhu maksimum dan kelembapan minimum berpadu sempurna dengan arah angin.",
+      "Waktu kemunculan api begitu konsisten dengan data cuaca sehingga kebetulan sulit dipercaya. Siapa pun penyalaknya, ia tahu kapankana momen terbaik untuk menyulut. Susun kesimpulan investigasimu."
+    ]
+  },
+  "s2_terminal_drone": {
+    "speaker": "Log Drone",
+    "pages": [
+      "Di sudut tenda komando, terminal citra drone menyala memutar rekaman dari ketinggian 100 meter. Overlay termal di layar menampilkan bola-bola merah gelap di antara gelombang hijau kehitaman.",
+      "Operator menekan tombol pause. Suatu hot-spot yang nyaris tidak terlihat mata telanjang membentang di balik parit, tampak menyala merah keemasan pada peta termal.",
+      "Integrasi datanya menganga lebih besar dari dugaan: 3.4 hektar kebakaran gambut bawah tanah yang bergerak pelan 5-10 meter per hari, tersembunyi di bawah rumput yang tampak sehat.",
+      "Tanpa pencitraan termal, api senyap ini akan lolos pengamatan hingga muncul di tempat yang salah. Masa kritis bukan pada masa kini, tapi pada bergeraknya esok. Buat keputusan mitigasi berdasarkan data gerak ini."
+    ]
+  },
+  "s2_piezometer_gambut": {
+    "speaker": "Log Drone",
+    "pages": [
+      "Salah satu sensor piezometer tertanam samping sungai Gambut Cilik, hulu parit drainase milik perkebunan. Pipanya mengkilap basah, menancap seperti suntikan raksasa ke tubuh tanah.",
+      "Sensor mencatat tinggi muka air gambut secara otomatis setiap lima menit dan mengirim datanya melalui radio telemetry ke ponsel anggota regu patroli.",
+      "Hasilnya masuk ke dashboard bersama bumerang data lain: muka air gambut sekarang -65 cm, padahal zona aman bisanya di sekitar -40 cm. Turun sebesar itu terjadi karena parit-parit drainase yang digali untuk mengeringkan lahan.",
+      "Gambut mengering lebih cepat dari musim kemarau biasa; cukup satu percikan api untuk mengubah ladang kerja menjadi ladang bunga bara. Kombinasikan temuan penjahat manusia dan kondisi medannya. Ke mana investigasimu melangkah?"
+    ]
+  },
+  "s3_bibit_pohon": {
+    "speaker": "Penjaga Gambut",
+    "pages": [
+      "Daerah pembibitan menempel di tepi lokasi terbakar, ribuan kantong polybag berderet menghitam pekat dengan bibit muda. Embun pagi masih menetes dari tajuk-tajuk kecil mereka.",
+      "Kau menarik satu polybag dan membaca label plastiknya: Balangeran (Shorea balangeran), spesies pohon asli gambut yang kuat terhadap rendaman dan musim kering.",
+      "Handbook restorasi di mejamu merinci standarnya: jarak tanam 2 x 2 meter, potensi serap karbon satu pohon dewasa 22 kg CO2 per tahun, dan syarat mutlak: muka air gambut harus dijaga agar tetap tinggi, yakni sekitar -40 cm.",
+      "Menebu pohon menyerupai menyusun pasukan: satu spesies, jarak, dan air harus kompak. Pola tanam sempurna bisa runtuh jika muka air gambut diabaikan. Apa keputusan restorasimu?"
+    ]
+  },
+  "s3_monitoring_dini": {
+    "speaker": "Menara Pemantau",
+    "pages": [
+      "Menara pemantau berdiri di titik tertinggi lahan, rangka bajanya menghilang di kabut tipis pagi. Dari galeri kecilnya, horizon gambut membentang seperti lautan hitam yang mulai kembali hijau.",
+      "Di dalam kabin, monitor CCTV inframerah menyala berbaris tiga layar, bersanding dengan laptop streaming posisi drone patroli dan tabulasi sensor tanah lembap.",
+      "Seluruh sensor gabungan memfeed Indeks Standar Puncu Udara (ISPU) dan peta risiko di pusat komando. Ketika nilai deteksi dini memuncak, regu terlatih harus tiba di lapangan dalam 30 sampai 60 menit sebelum api membumbung.",
+      "Sistem secanggih apa pun menjadi sia-sia tanpa sosok manusia yang merespons: teknologi hanya memberi rentang waktu, respons tetap urusan manusia. Merancang sistem yang mana untuk wilayah ini?"
+    ]
+  },
+  "s3_rencana_restorasi": {
+    "speaker": "Penjaga Gambut",
+    "pages": [
+      "Kamu duduk menoleh ke pinboard besar di posko restorasi, denah lengkap berwarna jelas memenuhi gambutnya. Jam api usaha di dinding tetap jauh lebih pendek daripada tarikan pin-pin kuningnya.",
+      "Pak Salim, kepala regu, menyapu tangan ke atas karton-karton penjelasan, satu demi satu. Ia terdiam sejenak mengingat partner lamanya yang berdiri di pilar gambar paling kiri.",
+      "Kertas-kertas itu menyusun tiga fase bersambung: stabilisasi lahan 0-6 bulan, penanaman intensif pada 6-24 bulan, lalu perawatan rutin 2-10 tahun berbarengan dengan pengukuran keberhasilan.",
+      "Restorasi gambut adalah maraton, bukan sprint ten meter. Salah satu fasenya boleh dipercepat, dua yang lain akan berbalik menelan pekerjaanmu. Pilih titik awal yang paling tepat."
+    ]
+  },
+  "s3_firebreak_sekat": {
+    "speaker": "Penjaga Gambut",
+    "pages": [
+      "Di perbatasan lahan yang pulih, kamu berdiri menimbang sisi kiri dan kanan: satu jalan setapak tanah kosong memanjang, dan sungai sempit bening sejajar tak jauh di sana.",
+      "Sekat-sekat semacam ini jarang melambangkan kehampaan. Seperti kapak yang dipanaskan, iklasnya baru terasa saat musim angin kencang mulai meniup dari barat daya.",
+      "Atlas proteksi menabuh sejenis klasifikasi tiga kelompok: sekat alami seperti sungai dan jalan setapak, sekat buatan seperti parit basah jenuh air, dan zona penyangga vegetasi biji lokal.",
+      "Musim kebakaran berikutnya tidak akan menunggu waktu klik-klak dua kali. Pilihan hari ini menentukan seberapa jauh api akan boleh maju esok. Rumuskan garis pertahanan terbaikmu."
+    ]
+  },
+  "s1_npc_pak_rt": {
+    "speaker": "Pak RT",
+    "pages": [
+      "Selamat datang di desa kami, Detektif Tedy. Maaf jika udara terasa sesak dan menyengat... kabut asap dari hutan di timur desa sudah seminggu ini mengganggu pernapasan warga, terutama balita dan para lansia.",
+      "Biasanya hutan gambut kami lembap dan terlindungi. Tapi belakangan, ada oknum tak bertanggung jawab yang membuka lahan gambut secara serampangan saat cuaca sedang terik ekstrem, lalu api merambat tak terkendali.",
+      "Warga sempat melihat kepulan asap aneh dan orang asing melintas di perbatasan desa sebelum api membesar. Kami sudah menandai beberapa temuan di desa, termasuk alat pencatat cuaca dan bekas sisa jerigen minyak.",
+      "Sebagai ketua RT, saya mohon selidikilah bukti-bukti di desa ini dengan teliti. Setelah kamu menganalisis bukti-bukti penting di desa, jalur jembatan keluar menuju hutan akan kami buka!"
+    ]
+  },
+  "s2_npc_damkar": {
+    "speaker": "Pemadam Kebakaran",
+    "pages": [
+      "Salam siaga, Detektif Tedy! Pasukan pemadam dan relawan sedang berjuang keras memadamkan amukan api di kawasan hutan gambut ini. Situasinya sangat berbahaya dan tidak biasa.",
+      "Gambut di sini mengalami 'smouldering fire'—api tersembunyi merayap lambat di bawah lapisan tanah hingga kedalaman puluhan sentimeter. Di permukaan hanya tampak asap tipis, tapi di bawah tanah suhu mencapai ratusan derajat!",
+      "Kami mengerahkan drone pemindai termal untuk mendeteksi sebaran hotspot bawah tanah, serta mengambil sampel tanah untuk diuji dengan spektrometer guna membuktikan apakah ada senyawa hidrokarbon bensin pemercepat bakar.",
+      "Tolong bantu kami memeriksa terminal drone dan piezometer muka air gambut. Jika muka air gambut terlalu surut drastis, risiko kobaran sekunder akan menghanguskan seluruh wilayah ini. Mari bergerak!"
+    ]
+  },
+  "s3_npc_peneliti": {
+    "speaker": "Windah Basudara",
+    "pages": [
+      "Halo Detektif Tedy! Selamat datang di posko restorasi lahan gambut bersama aku, Windah Basudara! Tim gabungan bersama warga sedang berjuang memulihkan hutan kita ini!",
+      "Kebakaran kemarin telah memusnahkan vegetasi endemik dan melepaskan ribuan ton cadangan karbon ke atmosfer. Namun kita tidak boleh menyerah! Lahan gambut bisa kita pulihkan dengan sains lingkungan yang tepat.",
+      "Strategi kami bertumpu pada formula 3R: Rewetting (pembasahan gambut dengan sekat kanal), Revegetation (penanaman bibit pohon endemik seperti Balangeran), dan Revitalization (pemberdayaan ekonomi lestari bagi warga).",
+      "Evaluasilah data pembibitan bibit pohon dan rancangan sekat bakar (firebreak) yang kami siapkan di zona ini. Hasil investigasimu, kawan Tedy, akan menjadi landasan pemulihan ekosistem yang luar biasa!"
+    ]
+  }
+}

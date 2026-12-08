@@ -1,0 +1,17 @@
+# Godot 4.x imports and local cache
+.godot/
+*.tmp
+*.bak
+*~
+
+# Exported binaries / builds
+build/
+builds/
+*.exe
+*.pck
+*.zip
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+scratch/

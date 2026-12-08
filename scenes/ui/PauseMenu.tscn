@@ -1,0 +1,388 @@
+[gd_scene load_steps=9 format=3 uid="uid://bpausemenu0001"]
+
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="1_pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/pause_panel_wooden.png" id="2_panel"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Jersey25-Regular.ttf" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/pause_btn_normal.png" id="4_btn_n"]
+[ext_resource type="Texture2D" path="res://assets/ui/pause_btn_hover.png" id="5_btn_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/pause_btn_pressed.png" id="6_btn_p"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Jersey10-Regular.ttf" id="7_btn_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_save.png" id="8_save_icon"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_n"]
+texture = ExtResource("4_btn_n")
+texture_margin_left = 12.0
+texture_margin_top = 10.0
+texture_margin_right = 12.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_h"]
+texture = ExtResource("5_btn_h")
+texture_margin_left = 12.0
+texture_margin_top = 10.0
+texture_margin_right = 12.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_p"]
+texture = ExtResource("6_btn_p")
+texture_margin_left = 12.0
+texture_margin_top = 10.0
+texture_margin_right = 12.0
+texture_margin_bottom = 10.0
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_pause")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.68)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="TextureRect" parent="CenterContainer"]
+custom_minimum_size = Vector2(580, 640)
+layout_mode = 2
+texture = ExtResource("2_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 135
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 25
+
+[node name="ContentBox" type="VBoxContainer" parent="CenterContainer/Panel/Margin"]
+layout_mode = 2
+alignment = 1
+
+[node name="MainMenuBox" type="VBoxContainer" parent="CenterContainer/Panel/Margin/ContentBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BtnResume" type="Button" parent="CenterContainer/Panel/Margin/ContentBox/MainMenuBox"]
+custom_minimum_size = Vector2(360, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_btn_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_p")
+text = ">  LANJUTKAN"
+
+[node name="BtnSettings" type="Button" parent="CenterContainer/Panel/Margin/ContentBox/MainMenuBox"]
+custom_minimum_size = Vector2(360, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_btn_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_p")
+text = "PENGATURAN"
+
+[node name="BtnMainMenu" type="Button" parent="CenterContainer/Panel/Margin/ContentBox/MainMenuBox"]
+custom_minimum_size = Vector2(360, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_btn_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_p")
+text = "SIMPAN & MENU UTAMA"
+
+[node name="BtnExit" type="Button" parent="CenterContainer/Panel/Margin/ContentBox/MainMenuBox"]
+custom_minimum_size = Vector2(360, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_btn_font")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_p")
+text = "SIMPAN & KELUAR"
+
+[node name="LblStatus" type="Label" parent="CenterContainer/Panel/Margin/ContentBox/MainMenuBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.6, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="SettingsBox" type="VBoxContainer" parent="CenterContainer/Panel/Margin/ContentBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ChkFullscreen" type="CheckButton" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+text = "Layar Penuh (Fullscreen)"
+
+[node name="HBoxVolMaster" type="HBoxContainer" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox"]
+custom_minimum_size = Vector2(450, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="LblVolMaster" type="Label" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/HBoxVolMaster"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 23
+text = "Volume Master:"
+
+[node name="SldVolume" type="HSlider" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/HBoxVolMaster"]
+custom_minimum_size = Vector2(206, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="HBoxVolMusic" type="HBoxContainer" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox"]
+custom_minimum_size = Vector2(450, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="LblVolMusic" type="Label" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/HBoxVolMusic"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 23
+text = "Volume Musik (BGM):"
+
+[node name="SldMusic" type="HSlider" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/HBoxVolMusic"]
+custom_minimum_size = Vector2(206, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="HBoxVolSFX" type="HBoxContainer" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox"]
+custom_minimum_size = Vector2(450, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="LblVolSFX" type="Label" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/HBoxVolSFX"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 23
+text = "Volume Efek (SFX):"
+
+[node name="SldSFX" type="HSlider" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/HBoxVolSFX"]
+custom_minimum_size = Vector2(206, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="Divider" type="ColorRect" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox"]
+custom_minimum_size = Vector2(400, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.65, 0.52, 0.3, 0.6)
+
+[node name="ControlsBox" type="VBoxContainer" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="LblControlsTitle" type="Label" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/ControlsBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_btn_font")
+theme_override_font_sizes/font_size = 22
+text = "PANDUAN KONTROL"
+horizontal_alignment = 1
+
+[node name="GridControls" type="GridContainer" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/ControlsBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="Key1" type="Label" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/ControlsBox/GridControls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 22
+text = "• WASD / Panah"
+
+[node name="Desc1" type="Label" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/ControlsBox/GridControls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 22
+text = ": Gerak Detektif"
+
+[node name="Key2" type="Label" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/ControlsBox/GridControls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 22
+text = "• Tombol [E]"
+
+[node name="Desc2" type="Label" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox/ControlsBox/GridControls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 22
+text = ": Periksa Bukti"
+
+[node name="BtnBackSettings" type="Button" parent="CenterContainer/Panel/Margin/ContentBox/SettingsBox"]
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.94, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.04, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_btn_font")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_p")
+text = "<  KEMBALI"
+
+[node name="SavingOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SaveDim" type="ColorRect" parent="SavingOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.07, 0.94)
+
+[node name="Center" type="CenterContainer" parent="SavingOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PixelPanel" type="PanelContainer" parent="SavingOverlay/Center"]
+custom_minimum_size = Vector2(500, 240)
+layout_mode = 2
+
+[node name="Card" type="VBoxContainer" parent="SavingOverlay/Center/PixelPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="IconContainer" type="CenterContainer" parent="SavingOverlay/Center/PixelPanel/Card"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="SaveIcon" type="TextureRect" parent="SavingOverlay/Center/PixelPanel/Card/IconContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+pivot_offset = Vector2(28, 28)
+texture = ExtResource("8_save_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SaveTitle" type="Label" parent="SavingOverlay/Center/PixelPanel/Card"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.04, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_btn_font")
+theme_override_font_sizes/font_size = 28
+text = "MENYIMPAN PERMAINAN"
+horizontal_alignment = 1
+
+[node name="BarContainer" type="CenterContainer" parent="SavingOverlay/Center/PixelPanel/Card"]
+layout_mode = 2
+
+[node name="BarBg" type="ColorRect" parent="SavingOverlay/Center/PixelPanel/Card/BarContainer"]
+custom_minimum_size = Vector2(380, 20)
+layout_mode = 2
+color = Color(0.10, 0.08, 0.06, 1)
+
+[node name="BarFill" type="ColorRect" parent="SavingOverlay/Center/PixelPanel/Card/BarContainer/BarBg"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 3.0
+offset_bottom = 17.0
+color = Color(0.35, 0.95, 0.65, 1)
+
+[node name="SaveStatus" type="Label" parent="SavingOverlay/Center/PixelPanel/Card"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.9, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 23
+text = "Menyimpan data investigasi & gaya belajar..."
+horizontal_alignment = 1
+
+[node name="FadeCurtain" type="ColorRect" parent="SavingOverlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

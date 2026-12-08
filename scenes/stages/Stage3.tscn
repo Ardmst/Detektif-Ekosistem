@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://bstage0000003"]
+
+[ext_resource type="Script" uid="uid://dklswk54htbhl" path="res://scripts/stages/Stage3.gd" id="1_stage"]
+[ext_resource type="Texture2D" uid="uid://1lx634wvhus8" path="res://assets/maps/user_map_stage3.png" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://c7ejb3yy8liwu" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://dmxv08edw7u13" path="res://scripts/objects/InteractiveArea.gd" id="4_interact"]
+[ext_resource type="Texture2D" uid="uid://75wci2yxxnmf" path="res://assets/characters/npc_windah_basudara.png" id="5_npc"]
+[ext_resource type="Texture2D" uid="uid://7o626y8x4j0x" path="res://assets/props/stage3/s3_bibit_pohon.png" id="6_prop1"]
+[ext_resource type="Texture2D" uid="uid://cum73lyhg6akk" path="res://assets/props/stage3/s3_monitoring_dini.png" id="7_prop2"]
+[ext_resource type="Texture2D" uid="uid://dfluh60pd4ma2" path="res://assets/props/stage3/s3_firebreak_sekat.png" id="8_prop3"]
+[ext_resource type="Script" uid="uid://ceu0y6644xm20" path="res://scripts/objects/StageExit.gd" id="9_exit"]
+[ext_resource type="PackedScene" uid="uid://dnvogrvpu7kfw" path="res://scenes/ui/HUD.tscn" id="10_hud"]
+[ext_resource type="Texture2D" uid="uid://bebyv3c533if" path="res://assets/props/common/stage_exit_signpost.png" id="11_signpost"]
+[ext_resource type="Script" uid="uid://cm67wc3ibc1wa" path="res://scripts/objects/NpcNpd.gd" id="12_npd"]
+[ext_resource type="Texture2D" uid="uid://ddywqm0srvwe0" path="res://assets/vfx/pollen_glow.png" id="13_pollen"]
+[ext_resource type="Texture2D" uid="uid://chaf1f3slqvm2" path="res://assets/characters/npc_npd_sheet.png" id="14_npd_sheet"]
+[ext_resource type="AudioStream" uid="uid://dhmthpqqcy2jy" path="res://assets/audio/okegas.wav" id="15_okegas"]
+
+[sub_resource type="RectangleShape2D" id="shape_border_h"]
+size = Vector2(2048, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_border_v"]
+size = Vector2(40, 2048)
+
+[sub_resource type="CircleShape2D" id="shape_clue"]
+radius = 44.0
+
+[sub_resource type="RectangleShape2D" id="shape_gate"]
+size = Vector2(100, 120)
+
+[sub_resource type="CircleShape2D" id="shape_exit"]
+radius = 90.0
+
+[sub_resource type="CircleShape2D" id="shape_npd_foot"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="shape_npd_interact"]
+radius = 65.0
+
+[node name="Stage3" type="Node2D" unique_id=174387489]
+script = ExtResource("1_stage")
+next_scene_path = "res://scenes/ui/EvaluationScreen.tscn"
+
+[node name="MapBackground" type="Sprite2D" parent="." unique_id=1856968716]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="WorldCollision" type="StaticBody2D" parent="." unique_id=818220218]
+
+[node name="OuterBorder_Top" type="CollisionShape2D" parent="WorldCollision" unique_id=344752187]
+position = Vector2(1024, -20)
+shape = SubResource("shape_border_h")
+
+[node name="OuterBorder_Bottom" type="CollisionShape2D" parent="WorldCollision" unique_id=1077038853]
+position = Vector2(1024, 2068)
+shape = SubResource("shape_border_h")
+
+[node name="OuterBorder_Left" type="CollisionShape2D" parent="WorldCollision" unique_id=1235063662]
+position = Vector2(-20, 1024)
+shape = SubResource("shape_border_v")
+
+[node name="OuterBorder_Right" type="CollisionShape2D" parent="WorldCollision" unique_id=526207173]
+position = Vector2(2068, 1024)
+shape = SubResource("shape_border_v")
+
+[node name="CustomBarrierPolygon" type="CollisionPolygon2D" parent="WorldCollision" unique_id=285247391]
+polygon = PackedVector2Array(-105, 216, 96, 281, 221, 394, 214, 482, 244, 567, 327, 633, 400, 658, 530, 703, 633, 683, 706, 746, 691, 633, 734, 575, 771, 555, 734, 339, 676, 158, 616, 0, 596, -25, 686, -3, 756, 196, 786, 331, 806, 467, 816, 585, 804, 670, 892, 663, 972, 602, 1032, 550, 1093, 482, 1188, 427, 1258, 402, 1396, 316, 1394, 233, 1331, 140, 1278, 60, 1223, -10, 1404, -15, 1406, 48, 1437, 110, 1494, 188, 1512, 224, 1561, 246, 1558, 293, 1587, 316, 1618, 298, 1619, 333, 1718.8616, 332.11627, 1721, 268, 1742, 268, 1742, 333, 1737, 334, 1734, 357, 1805, 357, 1798, 183, 1871, 176, 1859.7786, 350.4948, 2007, 366, 2006, 394, 1856.4417, 402.38507, 1851, 487, 1866, 570, 1823, 728, 1727, 800, 1689, 926, 1644, 1032, 1695, 1064, 1883, 1192, 1987, 1366, 2006, 1460, 2064, 1560, 2066, 1639, 2057, 1698, 2002, 1671, 1955, 1558, 1913, 1462, 1864, 1351, 1840, 1298, 1779, 1223, 1683, 1145, 1629, 1117, 1553, 1085, 1438, 1070, 1387, 1077, 1366, 1119, 1314, 1100, 1259, 1075, 1189, 1094, 1134, 1155, 1089, 1211, 1036, 1283, 957, 1358, 883, 1426, 836, 1460, 904, 1487, 1129, 1504, 1257, 1528, 1402, 1581, 1463, 1690, 1506, 1754, 1530, 1868, 1585, 1947, 1632, 2030, 1653, 2070, 1553, 2054, 1510, 1977, 1461, 1836, 1425, 1747, 1378, 1671, 1291, 1621, 1159, 1568, 1032, 1555, 900, 1555, 759, 1541, 657, 1502, 529, 1419, 397, 1347, 248, 1300, 178, 1349, 223, 1430, 323, 1541, 387, 1605, 359, 1668, 295, 1673, 238, 1658, 99, 1683, 44, 1728, -28, 1688, -13, 1321, -22, 1028, -45, 738, -637, 1834, -207, 2801, 3174, 2973, 3060, 1168, 2988, -695, 531, -981, -938, -466, -314, 7, -142, 165)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WorldCollision" unique_id=831498251]
+polygon = PackedVector2Array(105, 1225, 84, 1196, 100, 1133, 136, 1065, 137, 998, 93, 915, 104, 860, 180, 867, 254, 876, 293, 911, 284, 933, 352, 902, 392, 875, 438, 866, 512, 875, 577, 875, 554, 915, 560, 969, 628, 978, 665, 948, 756, 978, 937, 1024, 1074, 1054, 1111, 1059, 1029, 1162, 928, 1281, 858, 1364, 771, 1397, 695, 1407, 585, 1385, 466, 1319, 392, 1264, 437, 1227, 375, 1183, 338, 1213, 297, 1163, 336, 1118, 439, 1116, 512, 1123, 563, 1068, 561, 1028, 549, 999, 489, 981, 375, 990, 296, 1033, 268, 1064, 202, 1085, 150, 1109, 124, 1157, 147, 1193, 129, 1230)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="WorldCollision" unique_id=107360554]
+polygon = PackedVector2Array(789, 799, 830, 778, 937, 745, 1019, 659, 1146, 561, 1220, 522, 1265, 489, 1269, 474, 1362, 418, 1424, 384, 1491, 363, 1629, 407, 1741, 422, 1796, 419, 1784, 554, 1768, 649, 1724, 715, 1657, 779, 1614, 866, 1600, 945, 1590, 991, 1564, 1007, 1489, 997, 1410, 1005, 1384, 945, 1307, 961, 1281, 997, 1213, 985, 1220, 943, 1185, 935, 1106, 925, 1082, 940, 1041, 914, 1045, 865, 1034, 820, 962, 861, 952, 890, 885, 887, 863, 875, 839, 849, 789, 830, 786, 814)
+
+[node name="YSortWorld" type="Node2D" parent="." unique_id=559398662]
+y_sort_enabled = true
+
+[node name="Player" parent="YSortWorld" unique_id=2126267224 instance=ExtResource("3_player")]
+position = Vector2(45, 790)
+
+[node name="Evidence" type="Node2D" parent="YSortWorld" unique_id=106703611]
+
+[node name="EV1_s3_npc_peneliti" type="Area2D" parent="YSortWorld/Evidence" unique_id=977260002]
+position = Vector2(1347, 366)
+script = ExtResource("4_interact")
+object_id = "s3_npc_peneliti"
+display_name = "Windah Basudara"
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Evidence/EV1_s3_npc_peneliti" unique_id=675958888]
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("5_npc")
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Evidence/EV1_s3_npc_peneliti" unique_id=836268727]
+position = Vector2(-1, -4)
+shape = SubResource("shape_clue")
+
+[node name="EV2_s3_bibit_pohon" type="Area2D" parent="YSortWorld/Evidence" unique_id=1216223242]
+position = Vector2(1345, 1095)
+script = ExtResource("4_interact")
+object_id = "s3_bibit_pohon"
+display_name = "Bibit Pohon Endemik"
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Evidence/EV2_s3_bibit_pohon" unique_id=637066868]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("6_prop1")
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Evidence/EV2_s3_bibit_pohon" unique_id=551250490]
+shape = SubResource("shape_clue")
+
+[node name="EV3_s3_monitoring_dini" type="Area2D" parent="YSortWorld/Evidence" unique_id=349691154]
+position = Vector2(730, 649)
+script = ExtResource("4_interact")
+object_id = "s3_monitoring_dini"
+display_name = "Sistem Monitoring Dini"
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Evidence/EV3_s3_monitoring_dini" unique_id=762575965]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("7_prop2")
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Evidence/EV3_s3_monitoring_dini" unique_id=1437652053]
+shape = SubResource("shape_clue")
+
+[node name="EV4_s3_firebreak_sekat" type="Area2D" parent="YSortWorld/Evidence" unique_id=54381112]
+position = Vector2(598, 931)
+script = ExtResource("4_interact")
+object_id = "s3_firebreak_sekat"
+display_name = "Firebreak / Sekat Bakar"
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Evidence/EV4_s3_firebreak_sekat" unique_id=1838979612]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("8_prop3")
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Evidence/EV4_s3_firebreak_sekat" unique_id=1276806232]
+shape = SubResource("shape_clue")
+
+[node name="Gates" type="Node2D" parent="YSortWorld" unique_id=1051281717]
+
+[node name="BridgeBarrier" type="StaticBody2D" parent="YSortWorld/Gates" unique_id=1264946979]
+position = Vector2(1920, 380)
+
+[node name="BridgeGate" type="CollisionShape2D" parent="YSortWorld/Gates/BridgeBarrier" unique_id=2076585501]
+shape = SubResource("shape_gate")
+
+[node name="StageExit" type="Area2D" parent="YSortWorld/Gates" unique_id=3708206]
+position = Vector2(2000, 380)
+script = ExtResource("9_exit")
+next_scene_path = "res://scenes/ui/EvaluationScreen.tscn"
+stage_id = 3
+
+[node name="Collision" type="CollisionShape2D" parent="YSortWorld/Gates/StageExit" unique_id=372179627]
+shape = SubResource("shape_exit")
+
+[node name="Sprite" type="Sprite2D" parent="YSortWorld/Gates/StageExit" unique_id=865425721]
+texture_filter = 1
+position = Vector2(0, -22)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("11_signpost")
+
+[node name="NPC_NPD" type="Node2D" parent="YSortWorld" unique_id=165623874]
+position = Vector2(1825, 226)
+script = ExtResource("12_npd")
+
+[node name="Shadow" type="Sprite2D" parent="YSortWorld/NPC_NPD" unique_id=165623875]
+modulate = Color(0, 0, 0, 0.38)
+position = Vector2(0, 1)
+scale = Vector2(0.28, 0.14)
+texture = ExtResource("13_pollen")
+
+[node name="NpdSprite" type="Sprite2D" parent="YSortWorld/NPC_NPD" unique_id=165623876]
+texture_filter = 1
+position = Vector2(0, -17)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("14_npd_sheet")
+hframes = 8
+
+[node name="FootObstacle" type="StaticBody2D" parent="YSortWorld/NPC_NPD" unique_id=165623877]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/NPC_NPD/FootObstacle" unique_id=165623878]
+position = Vector2(0, -1)
+shape = SubResource("shape_npd_foot")
+
+[node name="InteractArea" type="Area2D" parent="YSortWorld/NPC_NPD" unique_id=165623880]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/NPC_NPD/InteractArea" unique_id=165623881]
+shape = SubResource("shape_npd_interact")
+
+[node name="AudioOkeGas" type="AudioStreamPlayer2D" parent="YSortWorld/NPC_NPD" unique_id=165623879]
+stream = ExtResource("15_okegas")
+max_distance = 1000.0
+attenuation = 0.5
+
+[node name="AmbientOverlay" type="Node2D" parent="." unique_id=98712399]
+z_index = 25
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=898859493]
+
+[node name="HUD" parent="UILayer" unique_id=118077033 instance=ExtResource("10_hud")]

@@ -1,0 +1,481 @@
+[gd_scene format=3 uid="uid://bnal0rhp6yvnk"]
+
+[ext_resource type="Script" uid="uid://b64c4s8euhq7c" path="res://scripts/ui/MainMenu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://nmtx4b5eabkk" path="res://scripts/ui/MenuBackgroundSequence.gd" id="2_seq"]
+[ext_resource type="Texture2D" uid="uid://csp3ttm16062b" path="res://assets/ui/menu_anim/frame_000.png" id="3_f0"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Jersey10-Regular.ttf" id="4_font"]
+[ext_resource type="Texture2D" uid="uid://bh7i37uodbu8h" path="res://assets/ui/pause_btn_normal.png" id="5_btn_n"]
+[ext_resource type="Texture2D" uid="uid://dnuxwoxuwagkh" path="res://assets/ui/pause_btn_hover.png" id="6_btn_h"]
+[ext_resource type="Texture2D" uid="uid://cop380cbpcox1" path="res://assets/ui/pause_btn_pressed.png" id="7_btn_p"]
+[ext_resource type="Texture2D" uid="uid://c7y1h016eifl6" path="res://assets/ui/btn_play_normal.png" id="9_play_n"]
+[ext_resource type="Texture2D" uid="uid://da1e4mnyg3enj" path="res://assets/ui/btn_play_hover.png" id="10_play_h"]
+[ext_resource type="Texture2D" uid="uid://06hh8t33is2v" path="res://assets/ui/btn_play_pressed.png" id="11_play_p"]
+[ext_resource type="Texture2D" uid="uid://dep84un2yig7d" path="res://assets/ui/btn_resume_normal.png" id="12_res_n"]
+[ext_resource type="Texture2D" uid="uid://bmkpgnwda36p7" path="res://assets/ui/btn_resume_hover.png" id="13_res_h"]
+[ext_resource type="Texture2D" uid="uid://clpa88oln1bv0" path="res://assets/ui/btn_resume_pressed.png" id="14_res_p"]
+[ext_resource type="Texture2D" uid="uid://w04ij5f6pgup" path="res://assets/ui/btn_resume_disabled.png" id="15_res_d"]
+[ext_resource type="Texture2D" uid="uid://dxq8xl4k73hm5" path="res://assets/ui/btn_kolb_normal.png" id="16_kolb_n"]
+[ext_resource type="Texture2D" uid="uid://burnh5peqfo8p" path="res://assets/ui/btn_kolb_hover.png" id="17_kolb_h"]
+[ext_resource type="Texture2D" uid="uid://bkgbsf7mf11or" path="res://assets/ui/btn_kolb_pressed.png" id="18_kolb_p"]
+[ext_resource type="Texture2D" uid="uid://by8tsnsqfdus" path="res://assets/ui/btn_settings_normal.png" id="19_set_n"]
+[ext_resource type="Texture2D" uid="uid://ciob8a2baud0q" path="res://assets/ui/btn_settings_hover.png" id="20_set_h"]
+[ext_resource type="Texture2D" uid="uid://bfq5xawkbkls7" path="res://assets/ui/btn_settings_pressed.png" id="21_set_p"]
+[ext_resource type="Texture2D" uid="uid://dj8cxg12pm1t7" path="res://assets/ui/btn_exit_normal.png" id="22_exit_n"]
+[ext_resource type="Texture2D" uid="uid://dfllinuqih2y2" path="res://assets/ui/btn_exit_hover.png" id="23_exit_h"]
+[ext_resource type="Texture2D" uid="uid://bulc3vr4w3121" path="res://assets/ui/btn_exit_pressed.png" id="24_exit_p"]
+[ext_resource type="Texture2D" uid="uid://5a57ojvags3h" path="res://assets/ui/title_text.png" id="25_title_logo"]
+[ext_resource type="Texture2D" uid="uid://duuke5oxuqfvm" path="res://assets/ui/kolb_panel.png" id="26_kolb_panel"]
+[ext_resource type="Texture2D" uid="uid://deyvun7u6rko" path="res://assets/ui/kolb_close.png" id="27_kolb_close"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Jersey25-Regular.ttf" id="28_chill_font"]
+[ext_resource type="Texture2D" uid="uid://cmxn1m1jh8awu" path="res://assets/ui/settings_panel_wooden.png" id="29_settings_panel"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_n"]
+texture = ExtResource("5_btn_n")
+texture_margin_left = 12.0
+texture_margin_top = 10.0
+texture_margin_right = 12.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_p"]
+texture = ExtResource("7_btn_p")
+texture_margin_left = 12.0
+texture_margin_top = 10.0
+texture_margin_right = 12.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_h"]
+texture = ExtResource("6_btn_h")
+texture_margin_left = 12.0
+texture_margin_top = 10.0
+texture_margin_right = 12.0
+texture_margin_bottom = 10.0
+
+[node name="MainMenu" type="Control" unique_id=109837434]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="BackgroundSequence" type="TextureRect" parent="." unique_id=1488286547]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_f0")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_seq")
+
+[node name="TitleLogo" type="TextureRect" parent="." unique_id=1025201962]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -484.0
+offset_top = 78.0
+offset_right = 484.8235
+offset_bottom = 261.0
+grow_horizontal = 2
+texture = ExtResource("25_title_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1705820329]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65
+anchor_top = 0.26
+anchor_right = 0.95
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BtnPlay" type="TextureButton" parent="ButtonContainer" unique_id=904905337]
+custom_minimum_size = Vector2(420, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("9_play_n")
+texture_pressed = ExtResource("11_play_p")
+texture_hover = ExtResource("10_play_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnResume" type="TextureButton" parent="ButtonContainer" unique_id=1089880002]
+custom_minimum_size = Vector2(420, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("12_res_n")
+texture_pressed = ExtResource("14_res_p")
+texture_hover = ExtResource("13_res_h")
+texture_disabled = ExtResource("15_res_d")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnKolb" type="TextureButton" parent="ButtonContainer" unique_id=1715050142]
+custom_minimum_size = Vector2(420, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("16_kolb_n")
+texture_pressed = ExtResource("18_kolb_p")
+texture_hover = ExtResource("17_kolb_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnSettings" type="TextureButton" parent="ButtonContainer" unique_id=2012287871]
+custom_minimum_size = Vector2(420, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("19_set_n")
+texture_pressed = ExtResource("21_set_p")
+texture_hover = ExtResource("20_set_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnExit" type="TextureButton" parent="ButtonContainer" unique_id=980323684]
+custom_minimum_size = Vector2(420, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("22_exit_n")
+texture_pressed = ExtResource("24_exit_p")
+texture_hover = ExtResource("23_exit_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CreditsBox" type="VBoxContainer" parent="." unique_id=1361992170]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -520.0
+offset_top = -65.0
+offset_right = -30.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 4
+
+[node name="Version" type="Label" parent="CreditsBox" unique_id=11030517]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.7, 0.65, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 24
+text = "Version 1.1 (MDLC)"
+horizontal_alignment = 2
+
+[node name="Developers" type="Label" parent="CreditsBox" unique_id=652060329]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.7, 0.65, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 24
+text = "Developer : Ardi(K3524033) dan Eka(K3524049)"
+horizontal_alignment = 2
+
+[node name="KolbPopup" type="Control" parent="." unique_id=1817168129]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="KolbPopup" unique_id=1101882579]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Center" type="CenterContainer" parent="KolbPopup" unique_id=367745500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="TextureRect" parent="KolbPopup/Center" unique_id=738759857]
+custom_minimum_size = Vector2(1040, 472)
+layout_mode = 2
+texture = ExtResource("26_kolb_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Margin" type="MarginContainer" parent="KolbPopup/Center/Panel" unique_id=421887128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 65
+theme_override_constants/margin_top = 38
+theme_override_constants/margin_right = 65
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="KolbPopup/Center/Panel/Margin" unique_id=1472678422]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="KolbPopup/Center/Panel/Margin/VBox" unique_id=238528481]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.06, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 34
+text = "4 SIKLUS BELAJAR KOLB"
+horizontal_alignment = 1
+
+[node name="Bullets" type="VBoxContainer" parent="KolbPopup/Center/Panel/Margin/VBox" unique_id=1320893290]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="CloseBtn" type="TextureButton" parent="KolbPopup/Center/Panel" unique_id=1579948049]
+z_index = 10
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -96.0
+offset_right = 5.0
+offset_bottom = 86.0
+grow_horizontal = 0
+texture_normal = ExtResource("27_kolb_close")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsPopup" type="Control" parent="." unique_id=854563968]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="SettingsPopup" unique_id=1831371041]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Center" type="CenterContainer" parent="SettingsPopup" unique_id=1931231151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="TextureRect" parent="SettingsPopup/Center" unique_id=439663970]
+custom_minimum_size = Vector2(620, 640)
+layout_mode = 2
+texture = ExtResource("29_settings_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Margin" type="MarginContainer" parent="SettingsPopup/Center/Panel" unique_id=141368512]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 120
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 25
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPopup/Center/Panel/Margin" unique_id=1353613802]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ChkFullscreen" type="CheckButton" parent="SettingsPopup/Center/Panel/Margin/VBox" unique_id=69223226]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 25
+text = "Layar Penuh (Fullscreen)"
+
+[node name="HBoxVolMaster" type="HBoxContainer" parent="SettingsPopup/Center/Panel/Margin/VBox" unique_id=1994993359]
+custom_minimum_size = Vector2(450, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="LblVolMaster" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/HBoxVolMaster" unique_id=2074031849]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 24
+text = "Volume Master:"
+
+[node name="SldVolume" type="HSlider" parent="SettingsPopup/Center/Panel/Margin/VBox/HBoxVolMaster" unique_id=1321553243]
+custom_minimum_size = Vector2(206, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="HBoxVolMusic" type="HBoxContainer" parent="SettingsPopup/Center/Panel/Margin/VBox" unique_id=1994993360]
+custom_minimum_size = Vector2(450, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="LblVolMusic" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/HBoxVolMusic" unique_id=2074031850]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 24
+text = "Volume Musik (BGM):"
+
+[node name="SldMusic" type="HSlider" parent="SettingsPopup/Center/Panel/Margin/VBox/HBoxVolMusic" unique_id=1321553244]
+custom_minimum_size = Vector2(206, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="HBoxVolSFX" type="HBoxContainer" parent="SettingsPopup/Center/Panel/Margin/VBox" unique_id=1994993361]
+custom_minimum_size = Vector2(450, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="LblVolSFX" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/HBoxVolSFX" unique_id=2074031851]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 24
+text = "Volume Efek (SFX):"
+
+[node name="SldSFX" type="HSlider" parent="SettingsPopup/Center/Panel/Margin/VBox/HBoxVolSFX" unique_id=1321553245]
+custom_minimum_size = Vector2(206, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="Divider" type="ColorRect" parent="SettingsPopup/Center/Panel/Margin/VBox" unique_id=1994993362]
+custom_minimum_size = Vector2(440, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.65, 0.52, 0.3, 0.6)
+
+[node name="ControlsBox" type="VBoxContainer" parent="SettingsPopup/Center/Panel/Margin/VBox" unique_id=1994993363]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LblControlsTitle" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox" unique_id=1994993364]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 24
+text = "PANDUAN KONTROL DETEKTIF"
+horizontal_alignment = 1
+
+[node name="GridControls" type="GridContainer" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox" unique_id=1994993365]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="Key1" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox/GridControls" unique_id=1994993366]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 23
+text = "• WASD / Arah Panah"
+
+[node name="Desc1" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox/GridControls" unique_id=1994993367]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 23
+text = ": Gerak Detektif"
+
+[node name="Key2" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox/GridControls" unique_id=1994993368]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 23
+text = "• Tombol [E]"
+
+[node name="Desc2" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox/GridControls" unique_id=1994993369]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 23
+text = ": Periksa Bukti / Bicara"
+
+[node name="Key3" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox/GridControls" unique_id=1994993370]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 23
+text = "• Tombol [ESC]"
+
+[node name="Desc3" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox/GridControls" unique_id=1994993371]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 23
+text = ": Buka Menu Jeda (Pause)"
+
+[node name="Key4" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox/GridControls" unique_id=1994993372]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 23
+text = "• Klik Kiri / Spasi"
+
+[node name="Desc4" type="Label" parent="SettingsPopup/Center/Panel/Margin/VBox/ControlsBox/GridControls" unique_id=1994993373]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_fonts/font = ExtResource("28_chill_font")
+theme_override_font_sizes/font_size = 23
+text = ": Pilih Opsi & Lanjut Cerita"
+
+[node name="CloseSettingsBtn" type="Button" parent="SettingsPopup/Center/Panel/Margin/VBox" unique_id=368265660]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.94, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.04, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_h")
+text = "TUTUP"
